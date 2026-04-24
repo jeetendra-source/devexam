@@ -1,0 +1,132 @@
+jeetendra@LAPTOP-JOQMBIPH:~$ whoami
+jeetendra
+jeetendra@LAPTOP-JOQMBIPH:~$ who
+w
+jeetendra pts/1        2026-04-24 05:39
+ 05:45:32 up 24 min,  1 user,  load average: 0.02, 0.03, 0.00
+USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU  WHAT
+jeetendr pts/1    -                05:39    6:28   0.02s  0.01s -bash
+jeetendra@LAPTOP-JOQMBIPH:~$ last
+reboot   system boot  6.6.87.2-microso Fri Apr 24 05:39   still running
+reboot   system boot  6.6.87.2-microso Fri Apr 24 05:19 - 05:38  (00:18)
+reboot   system boot  6.6.87.2-microso Fri Apr 17 09:11 - 09:36  (00:24)
+reboot   system boot  6.6.87.2-microso Mon Apr 13 08:23 - 09:36 (4+01:13)
+reboot   system boot  6.6.87.2-microso Sun Apr  5 19:49 - 19:49  (00:00)
+reboot   system boot  6.6.87.2-microso Sun Apr  5 19:39 - 19:39  (00:00)
+reboot   system boot  6.6.87.2-microso Sun Apr  5 19:35 - 19:36  (00:00)
+reboot   system boot  6.6.87.2-microso Mon Mar 30 09:10 - 11:19  (02:09)
+reboot   system boot  6.6.87.2-microso Fri Mar 27 08:26 - 11:19 (3+02:53)
+reboot   system boot  6.6.87.2-microso Fri Mar 20 08:20 - 11:19 (10+02:59)
+reboot   system boot  6.6.87.2-microso Thu Mar 19 10:41 - 11:17  (00:35)
+reboot   system boot  6.6.87.2-microso Thu Mar 19 10:02 - 10:03  (00:00)
+reboot   system boot  6.6.87.2-microso Mon Mar 16 08:15 - 09:47  (01:31)
+reboot   system boot  6.6.87.2-microso Mon Feb 23 09:29 - 09:38  (00:08)
+reboot   system boot  6.6.87.2-microso Mon Feb 23 08:14 - 09:28  (01:14)
+reboot   system boot  6.6.87.2-microso Fri Feb 20 08:47 - 09:39  (00:51)
+reboot   system boot  6.6.87.2-microso Fri Feb 20 08:40 - 08:43  (00:03)
+
+wtmp begins Fri Feb 20 08:40:19 2026
+jeetendra@LAPTOP-JOQMBIPH:~$ uname -a
+hostname
+uptime
+Linux LAPTOP-JOQMBIPH 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+LAPTOP-JOQMBIPH
+ 05:45:47 up 24 min,  1 user,  load average: 0.02, 0.03, 0.00
+jeetendra@LAPTOP-JOQMBIPH:~$ sudo groupadd developers
+sudo groupadd qa
+getent group developers
+getent group qa
+groupadd: group 'developers' already exists
+groupadd: group 'qa' already exists
+developers:x:1010:aman,ritu
+qa:x:1011:karan
+jeetendra@LAPTOP-JOQMBIPH:~$ cat /etc/group
+root:x:0:
+daemon:x:1:
+bin:x:2:
+sys:x:3:
+adm:x:4:syslog,jeetendra
+tty:x:5:
+disk:x:6:
+lp:x:7:
+mail:x:8:
+news:x:9:
+uucp:x:10:
+man:x:12:
+proxy:x:13:
+kmem:x:15:
+dialout:x:20:
+fax:x:21:
+voice:x:22:
+cdrom:x:24:jeetendra
+floppy:x:25:
+tape:x:26:
+sudo:x:27:jeetendra
+audio:x:29:
+dip:x:30:jeetendra
+www-data:x:33:
+backup:x:34:
+operator:x:37:
+list:x:38:
+irc:x:39:
+src:x:40:
+shadow:x:42:
+utmp:x:43:
+video:x:44:
+sasl:x:45:
+plugdev:x:46:jeetendra
+staff:x:50:
+games:x:60:
+users:x:100:jeetendra
+nogroup:x:65534:
+systemd-journal:x:999:
+systemd-network:x:998:
+crontab:x:997:
+systemd-timesync:x:996:
+input:x:995:
+sgx:x:994:
+kvm:x:993:
+render:x:992:
+messagebus:x:101:
+syslog:x:102:
+systemd-resolve:x:991:
+uuidd:x:103:
+_ssh:x:104:
+landscape:x:105:
+polkitd:x:990:
+admin:x:106:
+netdev:x:107:
+jeetendra:x:1000:
+devopscse:x:1001:
+develop:x:1002:dev1,dev2,dev3,dev4,dev5,dev6
+qanalyst:x:1003:
+dev1:x:1004:
+dev2:x:1005:
+dev3:x:1006:
+dev4:x:1007:
+dev5:x:1008:
+dev6:x:1009:
+developers:x:1010:aman,ritu
+qa:x:1011:karan
+aman:x:1012:
+ritu:x:1013:
+karan:x:1014:
+docker:x:1015:jeetendra
+jeetendra@LAPTOP-JOQMBIPH:~$ sudo useradd -m -G developers aman
+sudo useradd -m -G developers ritu
+sudo useradd -m -G qa karan
+useradd: user 'aman' already exists
+useradd: user 'ritu' already exists
+useradd: user 'karan' already exists
+jeetendra@LAPTOP-JOQMBIPH:~$ id aman
+id ritu
+id karan
+uid=1008(aman) gid=1012(aman) groups=1012(aman),1010(developers)
+uid=1009(ritu) gid=1013(ritu) groups=1013(ritu),1010(developers)
+uid=1010(karan) gid=1014(karan) groups=1014(karan),1011(qa)
+jeetendra@LAPTOP-JOQMBIPH:~$ sudo pkill -u ritu
+sudo userdel -r ritu
+userdel: ritu mail spool (/var/mail/ritu) not found
+jeetendra@LAPTOP-JOQMBIPH:~$ id ritu
+id: ‘ritu’: no such user
+jeetendra@LAPTOP-JOQMBIPH:~$
